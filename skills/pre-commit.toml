@@ -1,0 +1,35 @@
+task_type = "pre-commit"
+version = 1
+updated_at = "2026-03-23"
+distilled_from = 0
+
+[procedure]
+summary = "Run pre-commit quality gates before committing code"
+steps = [
+    "Run all tests (cargo test / make test)",
+    "Run linter with warnings-as-errors (cargo clippy -- -D warnings / make lint)",
+    "Run formatter check (cargo fmt --check / clang-format --dry-run)",
+    "Review git diff to confirm only intended changes are staged",
+    "Commit with a clear message describing what and why",
+]
+
+success_patterns = [
+    "Run gates in order: test -> lint -> format -> review -> commit",
+    "Fix issues immediately, never defer",
+    "Never use --no-verify to skip hooks",
+    "Never use #[allow] or #pragma to suppress warnings just to pass",
+]
+
+[[common_failures]]
+mode = "skip_gate"
+description = "Skipping one of the quality gates to save time"
+frequency = 5
+
+[[common_failures]]
+mode = "suppress_warning"
+description = "Suppressing warnings to pass instead of fixing them"
+frequency = 4
+
+[output_contract]
+required_files = []
+acceptance_checks = ["tests-pass", "lint-clean", "fmt-clean"]

@@ -1,0 +1,35 @@
+task_type = "c-project-init"
+version = 1
+updated_at = "2026-03-23"
+distilled_from = 0
+
+[procedure]
+summary = "Create a C project with Makefile, standard directory structure, and compiler warnings enabled"
+steps = [
+    "Create project directory with src/ and include/ subdirectories",
+    "Create Makefile with CC, CFLAGS (-Wall -Wextra -Werror -std=c11), and standard targets",
+    "Create src/main.c with a minimal working program",
+    "Run make to confirm it compiles with zero warnings",
+    "Create .gitignore for build artifacts (*.o, the binary)",
+]
+
+success_patterns = [
+    "Always use -Wall -Wextra -Werror -- never compile without warnings",
+    "Use -std=c11 or -std=c17 for modern C",
+    "Keep src/ for implementation, include/ for headers",
+    "Makefile should have clean, all, and individual .o targets",
+]
+
+[[common_failures]]
+mode = "no_werror"
+description = "Missing -Werror flag, warnings not treated as errors"
+frequency = 3
+
+[[common_failures]]
+mode = "flat_structure"
+description = "Putting everything in root instead of src/ and include/"
+frequency = 2
+
+[output_contract]
+required_files = ["Makefile", "src/main.c"]
+acceptance_checks = ["compiles-clean"]

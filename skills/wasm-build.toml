@@ -1,0 +1,36 @@
+task_type = "wasm-build"
+version = 1
+updated_at = "2026-03-23"
+distilled_from = 0
+
+[procedure]
+summary = "Build a Rust project to WASM for browser deployment"
+steps = [
+    "Ensure wasm32-unknown-unknown target is installed: rustup target add wasm32-unknown-unknown",
+    "Add trunk or wasm-pack as build tool",
+    "Configure index.html as the entry point",
+    "Run trunk build --release (or wasm-pack build --target web)",
+    "Test in browser: trunk serve",
+    "Verify WASM loads and runs without console errors",
+]
+
+success_patterns = [
+    "Use trunk for Yew projects, wasm-pack for library projects",
+    "Keep JS interop minimal -- do everything in Rust",
+    "Check browser console for panics (they show as wasm errors)",
+    "Use web-sys for DOM access, not raw JS bindings",
+]
+
+[[common_failures]]
+mode = "missing_target"
+description = "wasm32-unknown-unknown target not installed"
+frequency = 3
+
+[[common_failures]]
+mode = "no_index_html"
+description = "Missing index.html entry point for trunk"
+frequency = 2
+
+[output_contract]
+required_files = ["index.html"]
+acceptance_checks = ["wasm-builds"]

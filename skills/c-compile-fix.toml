@@ -1,0 +1,36 @@
+task_type = "c-compile-fix"
+version = 1
+updated_at = "2026-03-23"
+distilled_from = 0
+
+[procedure]
+summary = "Fix C compiler warnings and errors without disabling warnings"
+steps = [
+    "Run make (with -Wall -Wextra -Werror) to see all warnings",
+    "Fix each warning by correcting the code, not by suppressing it",
+    "NEVER add #pragma GCC diagnostic ignored",
+    "NEVER remove -Werror or -Wall from CFLAGS",
+    "Re-run make to confirm zero warnings",
+    "Run tests if available to confirm fixes did not break anything",
+]
+
+success_patterns = [
+    "Unused variable: remove it or use (void)var if truly needed for an API",
+    "Implicit declaration: add the correct #include",
+    "Incompatible pointer: fix the type, dont cast to void*",
+    "Missing return: add explicit return statement",
+]
+
+[[common_failures]]
+mode = "pragma_suppress"
+description = "Using #pragma to suppress warnings instead of fixing them"
+frequency = 4
+
+[[common_failures]]
+mode = "void_cast"
+description = "Casting to void* to silence type warnings instead of fixing types"
+frequency = 3
+
+[output_contract]
+required_files = []
+acceptance_checks = ["compiles-clean"]

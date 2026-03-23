@@ -1,0 +1,36 @@
+task_type = "rust-test-write"
+version = 1
+updated_at = "2026-03-23"
+distilled_from = 0
+
+[procedure]
+summary = "Write tests following TDD: red (failing test), green (make it pass), refactor"
+steps = [
+    "Write the test first, describing expected behavior",
+    "Run cargo test to confirm the test fails (RED)",
+    "Write the minimum code to make the test pass",
+    "Run cargo test to confirm it passes (GREEN)",
+    "Refactor if needed while keeping tests green",
+    "Run cargo clippy -- -D warnings after refactoring",
+]
+
+success_patterns = [
+    "Use tempfile::tempdir() for tests that touch the filesystem",
+    "Test one behavior per test function",
+    "Name tests descriptively: what_when_then or action_result",
+    "Integration tests go in tests/ directory, unit tests in the source file",
+]
+
+[[common_failures]]
+mode = "test_after_code"
+description = "Writing code first then adding tests after, missing edge cases"
+frequency = 4
+
+[[common_failures]]
+mode = "too_broad"
+description = "Single test covers too many behaviors, hard to debug when it fails"
+frequency = 2
+
+[output_contract]
+required_files = []
+acceptance_checks = ["tests-pass", "clippy-clean"]

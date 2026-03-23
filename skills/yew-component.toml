@@ -1,0 +1,36 @@
+task_type = "yew-component"
+version = 1
+updated_at = "2026-03-23"
+distilled_from = 0
+
+[procedure]
+summary = "Create a Yew component for browser-based UI"
+steps = [
+    "Define the component struct with Properties if needed",
+    "Implement the Component trait (create, update, view)",
+    "Write the html! macro template for rendering",
+    "Add message types for user interactions",
+    "Wire up callbacks in the view",
+    "Build with trunk serve to test in browser",
+]
+
+success_patterns = [
+    "Use function components (#[function_component]) for simple components",
+    "Keep state minimal -- derive what you can from props",
+    "Use use_state hook for local state in function components",
+    "Test rendering logic separately from browser interactions",
+]
+
+[[common_failures]]
+mode = "missing_trunk"
+description = "Forgetting to install or configure trunk for WASM building"
+frequency = 2
+
+[[common_failures]]
+mode = "stale_state"
+description = "Not cloning state handle before moving into closure"
+frequency = 3
+
+[output_contract]
+required_files = []
+acceptance_checks = ["wasm-builds", "renders-in-browser"]

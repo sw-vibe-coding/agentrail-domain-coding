@@ -1,0 +1,36 @@
+task_type = "lisp-define-form"
+version = 1
+updated_at = "2026-03-23"
+distilled_from = 0
+
+[procedure]
+summary = "Define a new Lisp special form or macro in the Tiny Macro Lisp system"
+steps = [
+    "Define the syntax: what the form looks like when used",
+    "Define the semantics: what the form evaluates to",
+    "Add the form to the evaluator dispatch (eval_special or macro expansion)",
+    "Write test cases: normal use, edge cases, error cases",
+    "Test in the REPL to verify interactive behavior",
+    "Document the form with examples",
+]
+
+success_patterns = [
+    "Start with the simplest possible implementation",
+    "Test edge cases: empty args, wrong arg count, wrong arg types",
+    "Macros should expand to valid forms, not directly produce values",
+    "Special forms handle their args before evaluation (unlike functions)",
+]
+
+[[common_failures]]
+mode = "eval_order"
+description = "Evaluating arguments when they should be passed unevaluated (special form semantics)"
+frequency = 3
+
+[[common_failures]]
+mode = "missing_error"
+description = "Not handling wrong argument count or type, causing cryptic crashes"
+frequency = 2
+
+[output_contract]
+required_files = []
+acceptance_checks = ["tests-pass", "repl-works"]

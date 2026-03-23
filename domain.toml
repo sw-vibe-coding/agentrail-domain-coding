@@ -1,0 +1,80 @@
+[domain]
+name = "coding"
+description = "Reusable coding domain for AgentRail: skills for C, Rust, Lisp, and web development"
+version = "0.1.0"
+
+# --- Rust tasks ---
+
+[[task_types]]
+name = "rust-project-init"
+description = "Create a Rust project with edition 2024 and quality gates"
+executor = ""
+validators = []
+
+[[task_types]]
+name = "rust-clippy-fix"
+description = "Fix clippy warnings without bypassing them"
+executor = ""
+validators = []
+
+[[task_types]]
+name = "rust-test-write"
+description = "Write tests following TDD (red/green/refactor)"
+executor = ""
+validators = []
+
+# --- C tasks ---
+
+[[task_types]]
+name = "c-project-init"
+description = "Create a C project with Makefile and standard structure"
+executor = ""
+validators = []
+
+[[task_types]]
+name = "c-compile-fix"
+description = "Fix C compiler warnings and errors"
+executor = ""
+validators = []
+
+# --- Lisp tasks ---
+
+[[task_types]]
+name = "lisp-define-form"
+description = "Define a new Lisp special form or macro"
+executor = ""
+validators = []
+
+[[task_types]]
+name = "lisp-repl-test"
+description = "Test Lisp expressions in the REPL"
+executor = ""
+validators = []
+
+# --- Web/WASM tasks ---
+
+[[task_types]]
+name = "yew-component"
+description = "Create a Yew component for browser UI"
+executor = ""
+validators = []
+
+[[task_types]]
+name = "wasm-build"
+description = "Build Rust project to WASM for browser deployment"
+executor = ""
+validators = []
+
+# --- General coding tasks ---
+
+[[task_types]]
+name = "code-review"
+description = "Self-review code changes before commit"
+executor = ""
+validators = []
+
+[[task_types]]
+name = "pre-commit"
+description = "Run pre-commit quality gates (test, lint, format)"
+executor = ""
+validators = []
